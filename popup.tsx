@@ -1,8 +1,17 @@
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import "~style.css";
 
 export default function Index() {
   const [enabled, setEnabled] = useState(true);
+
+  // Load initial toggle from storage
+  useEffect(() => {
+    try {
+      chrome.storage?.sync?.get(["imogenEnabled"], (res) => {
+        if (typeof res?.imogenEnabled === "boolean") setEnabled(res.imogenEnabled)
+      })
+    } catch {}
+  }, [])
 
   const handleRootClick = () => {
     window.open("https://wplace.live");
@@ -35,7 +44,13 @@ export default function Index() {
         <button
           onClick={(e) => {
             e.stopPropagation();
-            setEnabled((s) => !s);
+            setEnabled((s) => {
+              const next = !s
+              try {
+                chrome.storage?.sync?.set({ imogenEnabled: next })
+              } catch {}
+              return next
+            });
           }}
           aria-pressed={enabled}
           className={`relative inline-flex items-center rounded-full p-1 w-[80px] h-[44px] transition-colors duration-200 ${

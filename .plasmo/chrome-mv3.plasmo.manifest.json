@@ -17,18 +17,19 @@
     },
     "default_popup": "./popup.html"
   },
-  "version": "0.0.1",
+  "version": "0.0.1-dev",
   "author": "ATC <imhere@atechnology.company>",
-  "name": "Imogen",
-  "description": "",
+  "name": "DEV | Imogen",
+  "description": "the wplace client to automate anything. made by atechnology company.",
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "https://wplace.live/*"
       ],
       "js": [
         "static/content.tsx"
-      ]
+      ],
+      "all_frames": true
     }
   ],
   "host_permissions": [

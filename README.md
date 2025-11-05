@@ -13,3 +13,9 @@ extensions to ~~steal~~ borrow from
 - [automation](https://github.com/xacter/WPlace-UltraBOT)
 
 [figma link](https://www.figma.com/design/jxs2sfPWzP0bhpn2trXW98/imogen?node-id=4-193&t=5HWeZ7TCeFYzMnoS-1)
+
+## usage guide
+select a block anywhere on wplace, this is your root
+start typing, copy or upload an image
+you can then select size for text, resize or drag it around to move it
+then confirm and place

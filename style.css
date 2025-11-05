@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
-@theme {
-    
+/* Optional: base text color consistent with Figma */
+:root {
+	color-scheme: light dark;
 }
